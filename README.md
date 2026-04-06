@@ -1,75 +1,124 @@
-# React + TypeScript + Vite
+# emCRM MVP (React + Vite + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CRM MVP scaffold built with clean architecture in a feature-based structure.
 
-Currently, two official plugins are available:
+## Architecture Rules Implemented
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Each feature follows:
 
-## React Compiler
+- `data/`
+- `domain/`
+- `presentation/`
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### `data/`
 
-Note: This will impact Vite dev & build performances.
+- `datasources/` (Firebase Realtime Database HTTP communication)
+- `models/` (JSON to domain mapping)
+- `repositories/` (repository implementations)
 
-## Expanding the ESLint configuration
+### `domain/`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `entities/`
+- `repositories/` (interfaces)
+- `usecases/`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### `presentation/`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `state/` (hook-based state management)
+- `pages/`
+- `widgets/`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Feature Screens Implemented
+
+1. Dashboard
+Today’s follow-ups, missed follow-ups, active deals, pending payments
+
+2. Leads List
+All companies with status: `new -> contacted -> interested -> converted`
+
+3. Lead Detail / Timeline
+Lead details + follow-ups/notes/messages/history timeline
+
+4. Follow-ups
+Today, upcoming, and missed follow-up sections
+
+5. Pipeline (Deals Kanban)
+Drag and drop cards across `prospect -> negotiation -> closed`
+
+6. Projects / Work Delivery
+Status, deadlines, and completion progress
+
+7. Finance / Payments
+Deal amounts, paid/pending, due date, payment status
+
+8. Tasks / To-Do
+Daily action list (calls, meetings, deliveries) with completion toggle
+
+## Project Structure (src)
+
+```txt
+src/
+  core/
+    config/appConfig.ts
+    network/firebaseHttpClient.ts
+  shared/
+    ui/Card.tsx
+  features/
+    dashboard/
+    leads/
+    followUps/
+    pipeline/
+    projects/
+    finance/
+    tasks/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Each feature contains:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```txt
+feature-name/
+  data/
+    datasources/
+    models/
+    repositories/
+  domain/
+    entities/
+    repositories/
+    usecases/
+  presentation/
+    state/
+    pages/
+    widgets/
 ```
+
+## Firebase HTTP Configuration
+
+Create `.env`:
+
+```env
+VITE_FIREBASE_DB_URL=https://your-project-id-default-rtdb.firebaseio.com
+VITE_FIREBASE_AUTH_TOKEN=your_optional_database_secret_or_token
+```
+
+Current communication is done with Firebase Realtime Database REST endpoints using:
+
+- `GET /path.json`
+- `PUT /path.json`
+
+If Firebase is not configured or returns empty data, mock fallback data is used so MVP screens still render.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+## Build Validation
+
+```bash
+npm run build
+```
+
+Build is passing after implementation.
+
